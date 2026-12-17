@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { MapPin, Search } from 'lucide-react'
-import { Button } from '../../../components/ui/button'
+import { Button } from '../../../components/ui/button';
 import { useDebouncedValue } from '../hooks/use-debounced-value'
 import { useGeocode } from '../hooks/use-geocode'
 import type { OpenMeteoLocation, SurfCity } from '../types'
@@ -40,7 +40,7 @@ export function CitySearch({ onSelect }: CitySearchProps) {
   }
 
   return (
-    <div className="relative w-full max-w-sm">
+    <div className="relative w-full max-w-md ">
       <label className="sr-only" htmlFor="city-search">
         Search for a city
       </label>
@@ -105,7 +105,7 @@ export function CitySearch({ onSelect }: CitySearchProps) {
               <Button
                 type="button"
                 variant="link"
-                size="small"
+               
                 onClick={() => void geocodeQuery.refetch()}
               >
                 Retry

@@ -1,5 +1,5 @@
 import { lazy, Suspense, useState } from 'react'
-import { Moon, Star, Sun, Waves } from 'lucide-react'
+import { Moon, Star, Sun } from 'lucide-react'
 import { AirQualityCard } from './features/surf-weather/components/air-quality-card'
 import { CitySearch } from './features/surf-weather/components/city-search'
 import { CurrentConditions } from './features/surf-weather/components/current-conditions'
@@ -13,6 +13,9 @@ import { useMarine } from './features/surf-weather/hooks/use-marine'
 import { useTheme } from './features/surf-weather/hooks/use-theme'
 import { useWeather } from './features/surf-weather/hooks/use-weather'
 import type { SurfCity } from './features/surf-weather/types'
+import { Dropdown } from './features/surf-weather/components/drop-down'
+import  ButtonRoundedMenu from './features/surf-weather/components/ButtonRoundedMenu'
+import IconLogo from "./../public/favicon.png"
 
 const HourlyForecastChart = lazy(() =>
   import('./features/surf-weather/components/hourly-forecast-chart').then((module) => ({
@@ -46,15 +49,16 @@ function App() {
   return (
     <main className="dashboard-background min-h-screen  text-slate-900 transition-colors dark:text-slate-100 ">
       <div className="mx-auto max-w-full">
-        <header className="fixed top-0 right-0 left-0 z-999 bg-transparent py-6 px-2 border-b border-b-white not-last:  sm:mb-10">
+        <header className="fixed top-0 right-0 left-0 z-20 bg-transparent py-6 px-2 border-b border-b-white not-last:  sm:mb-10">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <a
+           <div className="flex items-center justify-between gap-4 sm:gap-6">
+             <a
               href="/surf-weather"
               className="flex w-fit items-center gap-3 rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-600"
               aria-label="Agadir Surf and Weather home"
             >
-              <span className="grid size-11 place-items-center rounded-2xl bg-sky-900 text-white shadow-lg shadow-sky-900/15">
-                <Waves className="size-5" aria-hidden="true" />
+              <span className="grid size-11 place-items-center rounded-2xl text-white shadow-lg shadow-sky-900/15">
+                <img src={IconLogo} alt="Logo sun and cloud"/>
               </span>
               <span>
                 <span className="block text-sm font-bold tracking-tight text-slate-900 dark:text-slate-100">
@@ -65,44 +69,38 @@ function App() {
                 </span>
               </span>
             </a>
+            <div className="sm:hidden">
+                <Dropdown  selectedCity={selectedCity} isFavorite={isFavorite} toggleFavorite={toggleFavorite} />
+              </div>
+           </div>
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
               <CitySearch onSelect={setSelectedCity} />
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
+              <div className="sm:flex items-center gap-2 hidden ">
+                <ButtonRoundedMenu
+                 
                   onClick={() => toggleFavorite(selectedCity)}
                   aria-label={
                     isFavorite(selectedCity.id)
                       ? `Remove ${selectedCity.name} from favorites`
                       : `Add ${selectedCity.name} to favorites`
                   }
-                  aria-pressed={isFavorite(selectedCity.id)}
-                  className={`grid size-11 shrink-0 place-items-center rounded-full border transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600 ${
-                    isFavorite(selectedCity.id)
-                      ? 'border-amber-200 bg-amber-50 text-amber-600 dark:border-amber-900 dark:bg-amber-950'
-                      : 'border-slate-200 bg-white/70 text-slate-500 hover:text-amber-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300'
-                  }`}
+                  
                 >
                   <Star
                     className="size-4"
                     fill={isFavorite(selectedCity.id) ? 'currentColor' : 'none'}
                     aria-hidden="true"
                   />
-                </button>
-                <button
-                  type="button"
-                  onClick={toggleTheme}
-                  aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
-                  aria-pressed={theme === 'dark'}
-                  className="grid size-11 shrink-0 place-items-center rounded-full border border-slate-200 bg-white/70 text-slate-600 transition hover:text-sky-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
-                >
+                </ButtonRoundedMenu>
+                <ButtonRoundedMenu onClick={() => toggleTheme(theme === 'dark' ? 'light' : 'dark')}>
                   {theme === 'light' ? (
                     <Moon className="size-4 " aria-hidden="true" />
                   ) : (
                     <Sun className="size-4" aria-hidden="true" />
                   )}
-                </button>
+                </ButtonRoundedMenu >
               </div>
+              
             </div>
           </div>
           
@@ -149,18 +147,19 @@ function App() {
                 current={weatherQuery.data.current}
                 timezone={weatherQuery.data.timezone}
               />
-              <div className="flex flex-col gap-3 border-t border-b border-slate-200/70 py-4 dark:border-slate-800 sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex flex-col gap-3 border-t border-b border-slate-200/70 py-4 mx-3 dark:border-slate-800 sm:flex-row sm:items-center sm:justify-between">
             <FavoriteCities
               cities={favorites}
               activeCityId={selectedCity.id}
               onSelect={setSelectedCity}
               onRemove={toggleFavorite}
             />
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-slate-400 text-end ">
               {selectedCity.latitude.toFixed(3)}°, {selectedCity.longitude.toFixed(3)}°
             </p>
           </div>
-              <ForecastList daily={weatherQuery.data.daily} />
+              <div className="mx-3  space-y-5 ">
+                <ForecastList daily={weatherQuery.data.daily} />
               <div className="grid gap-5 lg:grid-cols-[1.35fr_0.85fr]">
                 <Suspense
                   fallback={
@@ -194,6 +193,7 @@ function App() {
                   isError={airQualityQuery.isError}
                   onRetry={() => void airQualityQuery.refetch()}
                 />
+              </div>
               </div>
             </>
           )}

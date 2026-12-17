@@ -73,11 +73,11 @@ export function CurrentConditions({
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.45, ease: "easeOut" }}
       aria-labelledby="current-conditions-title"
-      className="relative h-svh  overflow-hidden  bg-gradient-to-br from-sky-600 via-cyan-600 to-teal-500 p-6  text-white shadow-xl shadow-sky-900/15 sm:p-9 sm:h-full"
+      className="relative   overflow-hidden  bg-gradient-to-br from-sky-600 via-cyan-600 to-teal-500 p-6  text-white shadow-xl shadow-sky-900/15 sm:p-9 sm:h-full"
     >
       <div
         aria-hidden="true"
-        className={`pointer-events-none absolute inset-0 z-0 bg-cover bg-center transition-opacity duration-700 ease-out ${
+        className={`pointer-events-none  absolute inset-0 z-0 bg-cover bg-center transition-opacity duration-700 ease-out ${
           imageIsLoaded ? "opacity-100" : "opacity-0"
         }`}
         style={
@@ -86,7 +86,7 @@ export function CurrentConditions({
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-br from-slate-950/65 via-slate-900/40 to-slate-950/65"
+        className="pointer-events-none  absolute inset-0 z-10 bg-gradient-to-br from-slate-950/65 via-slate-900/40 to-slate-950/65"
       />
       <div
         aria-hidden="true"
@@ -97,7 +97,7 @@ export function CurrentConditions({
         className="pointer-events-none absolute -right-4 -top-12 z-10 size-52 rounded-full border border-white/15"
       />
 
-      <div className="relative mt-30  z-20 flex flex-col justify-between gap-8 md:flex-row md:items-center">
+      <div className="relative mt-50 sm:mt-30  z-10 flex flex-col justify-between gap-8 md:flex-row md:items-center">
         <div>
           <div className="mb-5 flex items-center gap-2 text-sm text-white/80">
             <span className="inline-flex items-center gap-1.5">
