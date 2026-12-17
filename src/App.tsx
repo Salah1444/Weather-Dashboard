@@ -1,5 +1,7 @@
 import { lazy, Suspense, useState } from 'react'
+
 import { Moon, Star, Sun } from 'lucide-react'
+import { Analytics } from '@vercel/analytics/react'
 import { AirQualityCard } from './features/surf-weather/components/air-quality-card'
 import { CitySearch } from './features/surf-weather/components/city-search'
 import { CurrentConditions } from './features/surf-weather/components/current-conditions'
@@ -200,6 +202,7 @@ function App() {
           
         </div>
       </div>
+      <Analytics />
     </main>
   )
 }
