@@ -51,7 +51,7 @@ function App() {
   return (
     <main className="dashboard-background min-h-screen  text-slate-900 transition-colors dark:text-slate-100 ">
       <div className="mx-auto max-w-full">
-        <header className="fixed top-0 right-0 left-0 z-20 bg-transparent py-6 px-2 border-b border-b-white not-last:  sm:mb-10">
+        <header className="fixed top-0 right-0 left-0 z-20 bg-transparent py-6 px-2 border-b border-b-white not-last:  sm:mb-10 backdrop-blur-md">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
            <div className="flex items-center justify-between gap-4 sm:gap-6">
              <a
